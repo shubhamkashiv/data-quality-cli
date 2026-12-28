@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Data Quality Cleaner</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 16px; color: #111827; }
+    .box { border: 1px solid #d1d5db; border-radius: 10px; padding: 20px; margin-top: 16px; }
+    button { background: #111827; color: #fff; border: 0; padding: 10px 16px; border-radius: 6px; cursor: pointer; }
+    .error { color: #b91c1c; margin-top: 12px; font-weight: 600; }
+    .ok { background: #f3f4f6; padding: 14px; border-radius: 8px; margin-top: 14px; }
+  </style>
+</head>
+<body>
+  <h1>Automated Data Quality & Cleaning Service</h1>
+  <p>Upload a messy CSV to clean it, compute quality score, and download the result.</p>
+
+  <form class="box" action="/clean" method="post" enctype="multipart/form-data">
+    <input type="file" name="file" accept=".csv" required />
+    <button type="submit">Clean CSV</button>
+  </form>
+
+  {% if error %}
+    <div class="error">{{ error }}</div>
+  {% endif %}
+
+  {% if result %}
+    <div class="ok">
+      <strong>Status:</strong> Cleaned ({{ result.rows_in }} -> {{ result.rows_out }} rows)<br/>
+      <strong>Quality Score:</strong> {{ result.score_before }} -> {{ result.score_after }}<br/>
+      <a href="/download/{{ result.job_id }}">Download Cleaned CSV</a>
+    </div>
+  {% endif %}
+</body>
+</html>
