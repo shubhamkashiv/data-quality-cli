@@ -6,132 +6,68 @@
   <title>Data Quality & Cleaning Studio</title>
   <style>
     :root {
-      --bg: #070b16;
-      --panel: #0e1629;
-      --panel-2: #131f3a;
-      --text: #f1f5ff;
-      --muted: #94a3c4;
-      --accent: #6366f1;
-      --accent-2: #22d3ee;
-      --ok: #10b981;
-      --err: #f43f5e;
+      --bg: #070b16; --panel: #0e1629; --text: #f1f5ff; --muted: #94a3c4;
+      --accent: #6366f1; --accent-2: #22d3ee; --ok: #10b981; --err: #f43f5e;
       --border: rgba(148, 163, 196, 0.18);
     }
     * { box-sizing: border-box; }
     body {
-      margin: 0;
-      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      color: var(--text);
-      min-height: 100vh;
+      margin: 0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color: var(--text); min-height: 100vh; padding: 36px 18px 56px;
       background:
         radial-gradient(900px 420px at 15% -5%, rgba(99, 102, 241, 0.25), transparent 60%),
         radial-gradient(750px 380px at 90% 0%, rgba(34, 211, 238, 0.16), transparent 55%),
         var(--bg);
-      padding: 36px 18px 56px;
     }
     .wrap { max-width: 920px; margin: 0 auto; }
-    .topbar {
-      display: flex; justify-content: space-between; align-items: center;
-      gap: 12px; flex-wrap: wrap; margin-bottom: 24px;
-    }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
     .brand { display: flex; align-items: center; gap: 12px; }
-    .logo {
-      width: 40px; height: 40px; border-radius: 12px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      display: grid; place-items: center; font-weight: 800; color: #061022;
-    }
+    .logo { width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); display: grid; place-items: center; font-weight: 800; color: #061022; }
     h1 { margin: 0; font-size: 26px; letter-spacing: -0.02em; }
     .sub { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
     .pills { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pill {
-      font-size: 12px; color: #cbd5e1; padding: 6px 10px; border-radius: 999px;
-      background: rgba(255,255,255,0.04); border: 1px solid var(--border);
-    }
+    .pill { font-size: 12px; color: #cbd5e1; padding: 6px 10px; border-radius: 999px; background: rgba(255,255,255,0.04); border: 1px solid var(--border); }
     .card {
       background: linear-gradient(180deg, rgba(19, 31, 58, 0.88), rgba(14, 22, 41, 0.94));
       border: 1px solid var(--border); border-radius: 20px; padding: 26px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
     }
     .drop {
-      border: 1.5px dashed rgba(129, 140, 248, 0.5);
-      background: rgba(7, 11, 22, 0.55);
-      border-radius: 16px; padding: 34px 20px; text-align: center;
-      cursor: pointer; transition: 0.2s ease;
+      border: 1.5px dashed rgba(129, 140, 248, 0.5); background: rgba(7, 11, 22, 0.55);
+      border-radius: 16px; padding: 30px 20px; text-align: center; transition: 0.2s ease;
     }
-    .drop:hover, .drop.drag {
-      border-color: var(--accent-2);
-      background: rgba(34, 211, 238, 0.08);
-      transform: translateY(-1px);
-    }
+    .drop.drag { border-color: var(--accent-2); background: rgba(34, 211, 238, 0.08); }
     .drop-title { font-size: 16px; font-weight: 650; }
     .meta { margin-top: 8px; font-size: 13px; color: var(--muted); }
-    .actions {
-      display: flex; gap: 12px; margin-top: 18px; align-items: center; flex-wrap: wrap;
-    }
+    .actions { display: flex; gap: 12px; margin-top: 18px; align-items: center; flex-wrap: wrap; }
     button, .btn {
-      border: 0; border-radius: 12px; padding: 12px 18px; font-weight: 650;
+      border: 0; border-radius: 12px; padding: 11px 17px; font-weight: 650;
       font-size: 14px; cursor: pointer; text-decoration: none;
       display: inline-flex; align-items: center; gap: 8px; transition: 0.15s ease;
     }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent), #4f46e5); color: #fff;
-      box-shadow: 0 10px 24px rgba(79, 70, 229, 0.35);
-    }
-    .btn-ghost {
-      background: rgba(255,255,255,0.06); color: #e2e8f0;
-      border: 1px solid var(--border);
-    }
-    .btn-ok {
-      background: linear-gradient(135deg, #10b981, #059669); color: #04130d;
-      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.28);
-    }
+    .btn-pick { background: rgba(34, 211, 238, 0.16); color: #a5f3fc; border: 1px solid rgba(34, 211, 238, 0.4); margin-top: 12px; }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), #4f46e5); color: #fff; box-shadow: 0 10px 24px rgba(79, 70, 229, 0.35); }
+    .btn-ghost { background: rgba(255,255,255,0.06); color: #e2e8f0; border: 1px solid var(--border); }
+    .btn-ok { background: linear-gradient(135deg, #10b981, #059669); color: #04130d; box-shadow: 0 10px 24px rgba(16, 185, 129, 0.28); }
     button:disabled { opacity: 0.65; cursor: not-allowed; }
-    .spinner {
-      width: 16px; height: 16px; border-radius: 50%;
-      border: 2px solid rgba(255,255,255,0.3); border-top-color: #fff;
-      animation: spin 0.75s linear infinite; display: none;
-    }
+    .spinner { width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.3); border-top-color: #fff; animation: spin 0.75s linear infinite; display: none; }
     .loading .spinner { display: inline-block; }
     @keyframes spin { to { transform: rotate(360deg); } }
-    .error {
-      margin-top: 18px; padding: 13px 16px; border-radius: 12px;
-      background: rgba(244, 63, 94, 0.14); border: 1px solid rgba(244, 63, 94, 0.45);
-      color: #fecdd3; font-size: 14px;
-    }
-    .result-box {
-      margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--border);
-    }
-    .status-row {
-      display: flex; justify-content: space-between; align-items: center;
-      gap: 10px; flex-wrap: wrap; margin-bottom: 14px;
-    }
-    .badge {
-      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
-      background: rgba(16, 185, 129, 0.15); color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.35);
-    }
-    .grid {
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
-    }
+    .error { margin-top: 18px; padding: 13px 16px; border-radius: 12px; background: rgba(244, 63, 94, 0.14); border: 1px solid rgba(244, 63, 94, 0.45); color: #fecdd3; font-size: 14px; }
+    .result-box { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--border); }
+    .status-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .badge { padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; background: rgba(16, 185, 129, 0.15); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
     @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
-    .kpi {
-      background: rgba(7, 11, 22, 0.65); border: 1px solid var(--border);
-      border-radius: 14px; padding: 16px;
-    }
+    .kpi { background: rgba(7, 11, 22, 0.65); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
     .kpi .lbl { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
     .kpi .val { font-size: 26px; font-weight: 750; margin-top: 6px; }
-    .meter {
-      margin-top: 16px; background: rgba(7, 11, 22, 0.7);
-      border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px;
-    }
+    .meter { margin-top: 16px; background: rgba(7, 11, 22, 0.7); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; }
     .meter-head { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-bottom: 8px; }
     .bar-bg { height: 10px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; }
     .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #f59e0b, #10b981); }
     .rules { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
-    .rule {
-      font-size: 12px; color: #cbd5e1; padding: 6px 10px; border-radius: 8px;
-      background: rgba(99, 102, 241, 0.12); border: 1px solid rgba(99, 102, 241, 0.28);
-    }
+    .rule { font-size: 12px; color: #cbd5e1; padding: 6px 10px; border-radius: 8px; background: rgba(99, 102, 241, 0.12); border: 1px solid rgba(99, 102, 241, 0.28); }
   </style>
 </head>
 <body>
@@ -153,10 +89,11 @@
 
     <div class="card">
       <form id="cleanForm" action="/clean" method="post" enctype="multipart/form-data">
-        <label class="drop" id="dropZone" for="fileInput">
-          <div class="drop-title">Drop a messy CSV here or click to choose a file</div>
+        <div class="drop" id="dropZone">
+          <div class="drop-title">Drag & drop a CSV file here</div>
           <div class="meta" id="fileInfo">Expected columns: order_id, order_date, city, category, amount, delivery_mins</div>
-        </label>
+          <button type="button" class="btn-pick" id="pickBtn">Choose File</button>
+        </div>
         <input id="fileInput" type="file" name="file" accept=".csv,text/csv" required style="display:none;" />
 
         <div class="actions">
@@ -164,6 +101,7 @@
             <span class="spinner"></span>
             <span>Run Quality Pipeline</span>
           </button>
+          <a class="btn btn-ghost" href="/">Home / Reset</a>
           <a class="btn btn-ghost" href="/docs" target="_blank">OpenAPI Docs</a>
           <a class="btn btn-ghost" href="/health" target="_blank">Health JSON</a>
         </div>
@@ -177,7 +115,10 @@
         <div class="result-box">
           <div class="status-row">
             <span class="badge">Pipeline Complete • Job {{ result.job_id }}</span>
-            <a class="btn btn-ok" href="/download/{{ result.job_id }}">Download Cleaned CSV</a>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <a class="btn btn-ok" href="/download/{{ result.job_id }}">Download Cleaned CSV</a>
+              <button type="button" class="btn btn-ghost" id="cleanAnotherBtn">Clean Another File</button>
+            </div>
           </div>
 
           <div class="grid">
@@ -220,9 +161,11 @@
   <script>
     const drop = document.getElementById("dropZone");
     const input = document.getElementById("fileInput");
+    const pickBtn = document.getElementById("pickBtn");
     const info = document.getElementById("fileInfo");
     const form = document.getElementById("cleanForm");
     const btn = document.getElementById("submitBtn");
+    const cleanAnotherBtn = document.getElementById("cleanAnotherBtn");
 
     function updateFileLabel() {
       if (input.files && input.files[0]) {
@@ -230,6 +173,7 @@
         info.textContent = `Selected: ${f.name} (${(f.size / 1024).toFixed(2)} KB)`;
       }
     }
+    pickBtn.addEventListener("click", () => input.click());
     input.addEventListener("change", updateFileLabel);
     ["dragenter", "dragover"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add("drag"); }));
     ["dragleave", "drop"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove("drag"); }));
@@ -243,6 +187,11 @@
       btn.disabled = true;
       btn.classList.add("loading");
     });
+    if (cleanAnotherBtn) {
+      cleanAnotherBtn.addEventListener("click", () => {
+        window.location.href = "/";
+      });
+    }
   </script>
 </body>
 </html>
