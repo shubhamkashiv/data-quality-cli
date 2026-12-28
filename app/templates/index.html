@@ -3,51 +3,169 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Automated Data Quality & Cleaning Service</title>
+  <title>Data Quality & Cleaning Studio</title>
   <style>
-    :root { --bg:#0b1020; --card:#121a30; --text:#eef2ff; --muted:#9aa6c7; --accent:#4f46e5; --ok:#16a34a; --err:#ef4444; --border:#263254; }
+    :root {
+      --bg: #070b16;
+      --panel: #0e1629;
+      --panel-2: #131f3a;
+      --text: #f1f5ff;
+      --muted: #94a3c4;
+      --accent: #6366f1;
+      --accent-2: #22d3ee;
+      --ok: #10b981;
+      --err: #f43f5e;
+      --border: rgba(148, 163, 196, 0.18);
+    }
     * { box-sizing: border-box; }
-    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:radial-gradient(circle at top,#172244,var(--bg) 55%); color:var(--text); min-height:100vh; padding:32px 16px; }
-    .wrap { max-width:780px; margin:0 auto; }
-    h1 { margin:0 0 8px; font-size:28px; }
-    .sub { margin:0 0 24px; color:var(--muted); }
-    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:24px; box-shadow:0 18px 40px rgba(0,0,0,.35); }
-    .drop { border:2px dashed #3b4d7a; border-radius:12px; padding:28px; text-align:center; cursor:pointer; transition:.2s; }
-    .drop.drag { border-color:#818cf8; background:rgba(79,70,229,.14); }
-    .meta { margin-top:10px; font-size:13px; color:var(--muted); }
-    .actions { display:flex; gap:12px; margin-top:16px; align-items:center; flex-wrap:wrap; }
-    button, .btn { background:var(--accent); color:#fff; border:none; border-radius:10px; padding:11px 18px; font-weight:600; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:8px; }
-    button:disabled { opacity:.6; cursor:not-allowed; }
-    .btn-ok { background:var(--ok); }
-    .spinner { width:16px; height:16px; border:2px solid rgba(255,255,255,.35); border-top-color:#fff; border-radius:50%; animation:spin .8s linear infinite; display:none; }
-    .loading .spinner { display:inline-block; }
-    @keyframes spin { to { transform:rotate(360deg); } }
-    .error { margin-top:16px; padding:12px 14px; border-radius:10px; background:rgba(239,68,68,.15); border:1px solid rgba(239,68,68,.45); color:#fecaca; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px; margin-top:18px; }
-    .kpi { background:#0c1326; border:1px solid var(--border); border-radius:12px; padding:14px; }
-    .kpi .lbl { font-size:12px; color:var(--muted); }
-    .kpi .val { font-size:22px; font-weight:700; margin-top:4px; }
-    .badge { display:inline-block; margin-top:14px; padding:6px 10px; border-radius:999px; font-size:12px; background:rgba(22,163,74,.18); color:#86efac; border:1px solid rgba(22,163,74,.4); }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      background:
+        radial-gradient(900px 420px at 15% -5%, rgba(99, 102, 241, 0.25), transparent 60%),
+        radial-gradient(750px 380px at 90% 0%, rgba(34, 211, 238, 0.16), transparent 55%),
+        var(--bg);
+      padding: 36px 18px 56px;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 12px; flex-wrap: wrap; margin-bottom: 24px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid; place-items: center; font-weight: 800; color: #061022;
+    }
+    h1 { margin: 0; font-size: 26px; letter-spacing: -0.02em; }
+    .sub { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+    .pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill {
+      font-size: 12px; color: #cbd5e1; padding: 6px 10px; border-radius: 999px;
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+    }
+    .card {
+      background: linear-gradient(180deg, rgba(19, 31, 58, 0.88), rgba(14, 22, 41, 0.94));
+      border: 1px solid var(--border); border-radius: 20px; padding: 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .drop {
+      border: 1.5px dashed rgba(129, 140, 248, 0.5);
+      background: rgba(7, 11, 22, 0.55);
+      border-radius: 16px; padding: 34px 20px; text-align: center;
+      cursor: pointer; transition: 0.2s ease;
+    }
+    .drop:hover, .drop.drag {
+      border-color: var(--accent-2);
+      background: rgba(34, 211, 238, 0.08);
+      transform: translateY(-1px);
+    }
+    .drop-title { font-size: 16px; font-weight: 650; }
+    .meta { margin-top: 8px; font-size: 13px; color: var(--muted); }
+    .actions {
+      display: flex; gap: 12px; margin-top: 18px; align-items: center; flex-wrap: wrap;
+    }
+    button, .btn {
+      border: 0; border-radius: 12px; padding: 12px 18px; font-weight: 650;
+      font-size: 14px; cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 8px; transition: 0.15s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #4f46e5); color: #fff;
+      box-shadow: 0 10px 24px rgba(79, 70, 229, 0.35);
+    }
+    .btn-ghost {
+      background: rgba(255,255,255,0.06); color: #e2e8f0;
+      border: 1px solid var(--border);
+    }
+    .btn-ok {
+      background: linear-gradient(135deg, #10b981, #059669); color: #04130d;
+      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.28);
+    }
+    button:disabled { opacity: 0.65; cursor: not-allowed; }
+    .spinner {
+      width: 16px; height: 16px; border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.3); border-top-color: #fff;
+      animation: spin 0.75s linear infinite; display: none;
+    }
+    .loading .spinner { display: inline-block; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .error {
+      margin-top: 18px; padding: 13px 16px; border-radius: 12px;
+      background: rgba(244, 63, 94, 0.14); border: 1px solid rgba(244, 63, 94, 0.45);
+      color: #fecdd3; font-size: 14px;
+    }
+    .result-box {
+      margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--border);
+    }
+    .status-row {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; flex-wrap: wrap; margin-bottom: 14px;
+    }
+    .badge {
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      background: rgba(16, 185, 129, 0.15); color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+    .grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
+    }
+    @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+    .kpi {
+      background: rgba(7, 11, 22, 0.65); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px;
+    }
+    .kpi .lbl { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .kpi .val { font-size: 26px; font-weight: 750; margin-top: 6px; }
+    .meter {
+      margin-top: 16px; background: rgba(7, 11, 22, 0.7);
+      border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px;
+    }
+    .meter-head { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+    .bar-bg { height: 10px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #f59e0b, #10b981); }
+    .rules { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+    .rule {
+      font-size: 12px; color: #cbd5e1; padding: 6px 10px; border-radius: 8px;
+      background: rgba(99, 102, 241, 0.12); border: 1px solid rgba(99, 102, 241, 0.28);
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <h1>Automated Data Quality & Cleaning Service</h1>
-    <p class="sub">Upload a messy CSV to clean it, compute quality score, and download the result.</p>
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo">DQ</div>
+        <div>
+          <h1>Data Quality & Cleaning Studio</h1>
+          <p class="sub">Schema checks, deduplication, imputation, outlier flags & CSV export</p>
+        </div>
+      </div>
+      <div class="pills">
+        <span class="pill">FastAPI</span>
+        <span class="pill">Pandas</span>
+        <span class="pill">Docker</span>
+      </div>
+    </div>
 
     <div class="card">
       <form id="cleanForm" action="/clean" method="post" enctype="multipart/form-data">
         <label class="drop" id="dropZone" for="fileInput">
-          <div style="font-weight:600;">Drag & drop a CSV here, or click to browse</div>
-          <div class="meta" id="fileInfo">No file selected yet (.csv)</div>
+          <div class="drop-title">Drop a messy CSV here or click to choose a file</div>
+          <div class="meta" id="fileInfo">Expected columns: order_id, order_date, city, category, amount, delivery_mins</div>
         </label>
         <input id="fileInput" type="file" name="file" accept=".csv,text/csv" required style="display:none;" />
+
         <div class="actions">
-          <button type="submit" id="submitBtn">
+          <button type="submit" id="submitBtn" class="btn-primary">
             <span class="spinner"></span>
-            <span>Clean CSV</span>
+            <span>Run Quality Pipeline</span>
           </button>
-          <a class="btn" href="/docs" target="_blank" style="background:#1e293b;">API Docs</a>
+          <a class="btn btn-ghost" href="/docs" target="_blank">OpenAPI Docs</a>
+          <a class="btn btn-ghost" href="/health" target="_blank">Health JSON</a>
         </div>
       </form>
 
@@ -56,14 +174,44 @@
       {% endif %}
 
       {% if result %}
-        <div class="badge">Cleaning complete • Job {{ result.job_id }}</div>
-        <div class="grid">
-          <div class="kpi"><div class="lbl">Rows In → Out</div><div class="val">{{ result.rows_in }} → {{ result.rows_out }}</div></div>
-          <div class="kpi"><div class="lbl">Quality Before</div><div class="val">{{ result.score_before }}</div></div>
-          <div class="kpi"><div class="lbl">Quality After</div><div class="val">{{ result.score_after }}</div></div>
-        </div>
-        <div class="actions" style="margin-top:18px;">
-          <a class="btn btn-ok" href="/download/{{ result.job_id }}">Download Cleaned CSV</a>
+        <div class="result-box">
+          <div class="status-row">
+            <span class="badge">Pipeline Complete • Job {{ result.job_id }}</span>
+            <a class="btn btn-ok" href="/download/{{ result.job_id }}">Download Cleaned CSV</a>
+          </div>
+
+          <div class="grid">
+            <div class="kpi">
+              <div class="lbl">Rows In → Out</div>
+              <div class="val">{{ result.rows_in }} → {{ result.rows_out }}</div>
+            </div>
+            <div class="kpi">
+              <div class="lbl">Quality Before</div>
+              <div class="val">{{ result.score_before }}</div>
+            </div>
+            <div class="kpi">
+              <div class="lbl">Quality After</div>
+              <div class="val">{{ result.score_after }}</div>
+            </div>
+          </div>
+
+          <div class="meter">
+            <div class="meter-head">
+              <span>Quality Score Progression</span>
+              <span>{{ result.score_before }}% → {{ result.score_after }}%</span>
+            </div>
+            <div class="bar-bg">
+              <div class="bar-fill" style="width: {{ result.score_after }}%;"></div>
+            </div>
+          </div>
+
+          <div class="rules">
+            <span class="rule">Duplicate Removal</span>
+            <span class="rule">Median / Group Imputation</span>
+            <span class="rule">is_date_invalid Flag</span>
+            <span class="rule">is_negative_amount Flag</span>
+            <span class="rule">is_invalid_delivery Flag</span>
+          </div>
         </div>
       {% endif %}
     </div>
@@ -79,7 +227,7 @@
     function updateFileLabel() {
       if (input.files && input.files[0]) {
         const f = input.files[0];
-        info.textContent = `${f.name} (${(f.size / 1024).toFixed(1)} KB)`;
+        info.textContent = `Selected: ${f.name} (${(f.size / 1024).toFixed(2)} KB)`;
       }
     }
     input.addEventListener("change", updateFileLabel);
